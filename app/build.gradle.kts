@@ -11,7 +11,11 @@ plugins {
 
 android {
   namespace = "de.pawcode.cardstore"
-  compileSdk = 37
+  compileSdk {
+    version = release(37) {
+      minorApiLevel = 2
+    }
+  }
 
   defaultConfig {
     applicationId = "de.pawcode.cardstore"
