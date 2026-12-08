@@ -119,7 +119,7 @@ fun CardComponent(card: CardEntity, onClick: () -> Unit, onLongPress: () -> Unit
             Icon(
               painterResource(
                 if (card.barcodeFormat == BarcodeType.QR_CODE) R.drawable.qr_code_solid
-                else R.drawable.barcode_solid
+                else R.drawable.barcode_solid,
               ),
               contentDescription = null,
               tint = textColor,

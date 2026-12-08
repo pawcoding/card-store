@@ -58,7 +58,7 @@ fun ImportCardSheet(card: CardEntity, isUpdate: Boolean, onImport: () -> Unit) {
       Text(
         text =
           stringResource(
-            if (isUpdate) R.string.update_card_description else R.string.import_card_description
+            if (isUpdate) R.string.update_card_description else R.string.import_card_description,
           ),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -73,7 +73,7 @@ fun ImportCardSheet(card: CardEntity, isUpdate: Boolean, onImport: () -> Unit) {
             rotationY = rotation,
             rotationZ = rotation / 4,
             rotationX = 15f,
-          )
+          ),
     ) {
       CardComponent(card = card, onClick = { onImport() }, onLongPress = { onImport() })
     }

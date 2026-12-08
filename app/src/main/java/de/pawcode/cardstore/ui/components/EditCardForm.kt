@@ -269,8 +269,8 @@ fun EditCardForm(
                       card.labels.filter { it.labelId != label.labelId }
                     } else {
                       card.labels + label
-                    }
-                )
+                    },
+                ),
               )
             },
             label = {
@@ -323,8 +323,8 @@ fun EditCardForm(
                   cardNumber = deeplink["cardNumber"] ?: "",
                   barcodeFormat = mapBarcodeFormat(deeplink["barcodeFormat"] ?: "QR_CODE"),
                   color = deeplink["color"]?.toIntOrNull() ?: Color.White.toArgb(),
-                )
-            )
+                ),
+            ),
           )
         } else {
           onCardUpdate(
@@ -333,8 +333,8 @@ fun EditCardForm(
                 card.card.copy(
                   cardNumber = barcode.rawValue ?: barcode.displayValue ?: "",
                   barcodeFormat = mapBarcodeFormat(barcode.format),
-                )
-            )
+                ),
+            ),
           )
         }
         showBarcodeScanner = false

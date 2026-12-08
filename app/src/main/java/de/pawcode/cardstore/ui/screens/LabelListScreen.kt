@@ -128,7 +128,7 @@ fun LabelListScreenComponent(
       } else {
         Column(
           modifier =
-            Modifier.widthIn(max = 500.dp).fillMaxWidth().verticalScroll(rememberScrollState())
+            Modifier.widthIn(max = 500.dp).fillMaxWidth().verticalScroll(rememberScrollState()),
         ) {
           labels.forEachIndexed { index, label ->
             RevealSwipe(

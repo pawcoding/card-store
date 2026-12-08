@@ -206,13 +206,13 @@ fun CardListScreenComponent(
             // Keep favorites at the top
             compareByDescending<CardEntity> { it.isFavorite }
               // Then compare by dynamic score
-              .thenByDescending { calculateCardScore(it) }
+              .thenByDescending { calculateCardScore(it) },
           )
         SortAttribute.ALPHABETICALLY -> cardsFiltered.sortedBy { it.storeName }
         SortAttribute.RECENTLY_USED -> cardsFiltered.sortedByDescending { it.lastUsed }
         SortAttribute.MOST_USED -> cardsFiltered.sortedByDescending { it.useCount }
         else -> null
-      }
+      },
     )
 
   val existingCardToUpdate by remember {

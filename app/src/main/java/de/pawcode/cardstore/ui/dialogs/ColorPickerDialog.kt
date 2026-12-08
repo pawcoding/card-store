@@ -92,7 +92,7 @@ fun ColorPickerDialog(color: Color, onDismiss: (Color?) -> Unit) {
               Modifier.height(IntrinsicSize.Min)
                 .size(56.dp)
                 .clip(MaterialTheme.shapes.small)
-                .background(controller.selectedColor.value)
+                .background(controller.selectedColor.value),
           ) {}
 
           OutlinedTextField(

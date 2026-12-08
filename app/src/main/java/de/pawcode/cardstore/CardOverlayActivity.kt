@@ -136,7 +136,7 @@ private fun CardOverlayContent(card: CardEntity, onDismiss: () -> Unit) {
         indication = null,
       ) {
         onDismiss()
-      }
+      },
   ) {
     ModalBottomSheet(
       modifier = Modifier.fillMaxHeight().windowInsetsPadding(WindowInsets.statusBars),

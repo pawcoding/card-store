@@ -197,7 +197,7 @@ fun AboutScreenComponent(
           SettingsItem(
             icon =
               painterResource(
-                if (biometricEnabled) R.drawable.lock_solid else R.drawable.lock_open_solid
+                if (biometricEnabled) R.drawable.lock_solid else R.drawable.lock_open_solid,
               ),
             iconColor = MaterialTheme.colorScheme.onSecondaryFixedVariant,
             iconBackground = MaterialTheme.colorScheme.primaryFixed,
@@ -205,7 +205,7 @@ fun AboutScreenComponent(
             subtitle =
               stringResource(
                 if (biometricAvailable) R.string.biometric_subtitle
-                else R.string.biometric_not_available
+                else R.string.biometric_not_available,
               ),
             trailingContent = {
               Switch(

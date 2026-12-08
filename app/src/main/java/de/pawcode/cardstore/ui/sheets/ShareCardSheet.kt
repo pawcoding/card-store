@@ -51,7 +51,7 @@ fun ShareCardSheet(card: CardEntity) {
           .aspectRatio(1f)
           .clip(MaterialTheme.shapes.medium)
           .background(Color.White)
-          .padding(4.dp)
+          .padding(4.dp),
     ) {
       Barcode(
         modifier = Modifier.fillMaxWidth(),

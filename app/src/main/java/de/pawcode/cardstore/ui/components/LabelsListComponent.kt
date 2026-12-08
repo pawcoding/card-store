@@ -62,7 +62,7 @@ fun LabelsListComponent(
             label = {
               Icon(
                 painterResource(
-                  if (favSelected) R.drawable.favorite_solid else R.drawable.favorite
+                  if (favSelected) R.drawable.favorite_solid else R.drawable.favorite,
                 ),
                 contentDescription = stringResource(R.string.label_favorites),
                 modifier = Modifier.padding(vertical = 5.dp),
@@ -97,7 +97,7 @@ fun LabelsListComponent(
       Icon(
         painter =
           painterResource(
-            if (labels.isNotEmpty()) R.drawable.edit_note_solid else R.drawable.add_solid
+            if (labels.isNotEmpty()) R.drawable.edit_note_solid else R.drawable.add_solid,
           ),
         contentDescription = stringResource(R.string.labels_edit),
         modifier = Modifier.size(32.dp),
