@@ -240,15 +240,15 @@ fun LabelListScreenComponent(
   }
 }
 
-@Preview
-@Preview(device = "id:pixel_tablet")
+@Preview(showSystemUi = true)
+@Preview(device = "id:pixel_tablet", showSystemUi = true)
 @Composable
 fun PreviewLabelListScreenComponent() {
   LabelListScreenComponent(labels = EXAMPLE_LABEL_LIST, onBack = {}, onEdit = {}, onDelete = {})
 }
 
-@Preview
-@Preview(device = "id:pixel_tablet")
+@Preview(showSystemUi = true)
+@Preview(device = "id:pixel_tablet", showSystemUi = true)
 @Composable
 fun PreviewLabelListScreenComponentEmpty() {
   LabelListScreenComponent(labels = listOf(), onBack = {}, onEdit = {}, onDelete = {})

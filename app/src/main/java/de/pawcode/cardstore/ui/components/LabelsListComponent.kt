@@ -1,5 +1,6 @@
 package de.pawcode.cardstore.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -7,9 +8,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -59,13 +61,14 @@ fun LabelsListComponent(
           FilterChip(
             selected = favSelected,
             onClick = { onFavoritesClick() },
+            shape = MaterialTheme.shapes.medium,
             label = {
               Icon(
                 painterResource(
                   if (favSelected) R.drawable.favorite_solid else R.drawable.favorite,
                 ),
                 contentDescription = stringResource(R.string.label_favorites),
-                modifier = Modifier.padding(vertical = 5.dp),
+                modifier = Modifier.padding(vertical = 7.dp),
               )
             },
           )
@@ -76,15 +79,16 @@ fun LabelsListComponent(
           FilterChip(
             selected = chipSelected,
             onClick = { onLabelClick(label) },
+            shape = MaterialTheme.shapes.medium,
             label = {
               Text(
-                modifier = Modifier.padding(vertical = 8.dp),
+                modifier = Modifier.padding(vertical = 10.dp),
                 text = label.name,
                 style = MaterialTheme.typography.bodyLarge,
               )
             },
             leadingIcon = {
-              if (chipSelected) {
+              AnimatedVisibility(visible = chipSelected) {
                 Icon(painterResource(R.drawable.check_solid), contentDescription = null)
               }
             },
@@ -93,14 +97,28 @@ fun LabelsListComponent(
       }
     }
 
-    FilledTonalIconButton(shape = MaterialTheme.shapes.small, onClick = { onEdit() }) {
+    FilledIconButton(
+      modifier =
+        Modifier.padding(start = 8.dp)
+          .size(
+            IconButtonDefaults.smallContainerSize(
+              IconButtonDefaults.IconButtonWidthOption.Wide,
+            ),
+          ),
+      shapes =
+        IconButtonDefaults.shapes(
+          shape = IconButtonDefaults.smallSquareShape,
+          pressedShape = IconButtonDefaults.smallPressedShape,
+        ),
+      onClick = { onEdit() },
+    ) {
       Icon(
         painter =
           painterResource(
             if (labels.isNotEmpty()) R.drawable.edit_note_solid else R.drawable.add_solid,
           ),
         contentDescription = stringResource(R.string.labels_edit),
-        modifier = Modifier.size(32.dp),
+        modifier = Modifier.size(IconButtonDefaults.smallIconSize),
       )
     }
   }

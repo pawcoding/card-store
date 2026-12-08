@@ -1,6 +1,7 @@
 package de.pawcode.cardstore.ui.components
 
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -10,17 +11,24 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import de.pawcode.cardstore.R
 
 @Composable
 fun AppBar(
   title: String,
+  subtitle: String? = null,
   onBack: (() -> Unit)? = null,
   actions: @Composable (RowScope.() -> Unit)? = null,
 ) {
   TopAppBar(
-    title = { Text(text = title) },
+    title = { Text(text = title, fontWeight = FontWeight.Medium) },
+    subtitle = {
+      if (subtitle != null) {
+        Text(text = subtitle)
+      }
+    },
     navigationIcon = {
       if (onBack != null) {
         IconButton(onClick = { onBack() }) {
@@ -37,6 +45,7 @@ fun AppBar(
         containerColor = MaterialTheme.colorScheme.primaryContainer,
         navigationIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        subtitleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         actionIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
       ),
   )
@@ -53,9 +62,10 @@ fun PreviewAppBar() {
 fun PreviewAppBarActions() {
   AppBar(
     title = "Card Store",
+    subtitle = "My cool card",
     onBack = {},
     actions = {
-      IconButton(onClick = {}) {
+      FilledIconButton(onClick = {}) {
         Icon(
           painterResource(R.drawable.sort_solid),
           contentDescription = stringResource(R.string.cards_sort),
