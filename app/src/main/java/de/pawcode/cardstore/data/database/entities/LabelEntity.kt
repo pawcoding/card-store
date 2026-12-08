@@ -3,7 +3,6 @@ package de.pawcode.cardstore.data.database.entities
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 /** Entity representing a label. */
@@ -29,7 +28,6 @@ val EXAMPLE_LABEL_LIST: List<LabelEntity> =
     LabelEntity(labelId = "f3b3b3b3-3b3b-4b3b-b3b3-3b3b3b3b3b3b", name = "Shopping"),
   )
 
-@OptIn(ExperimentalUuidApi::class)
 fun emptyLabel(): LabelEntity {
   return LabelEntity(labelId = Uuid.random().toString(), name = "")
 }

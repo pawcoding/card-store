@@ -14,7 +14,8 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,7 +46,6 @@ class CardOverlayActivity : FragmentActivity() {
   private var isAuthenticated by mutableStateOf(false)
   private var isLoading by mutableStateOf(true)
 
-  @OptIn(ExperimentalMaterial3Api::class)
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
 
@@ -126,7 +126,7 @@ class CardOverlayActivity : FragmentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CardOverlayContent(card: CardEntity, onDismiss: () -> Unit) {
-  val sheetState = rememberModalBottomSheetState()
+  val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
   val interactionSource = remember { MutableInteractionSource() }
 
   Box(

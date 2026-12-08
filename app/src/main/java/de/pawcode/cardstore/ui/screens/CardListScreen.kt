@@ -15,8 +15,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -172,11 +173,11 @@ fun CardListScreenComponent(
   val showCardImportSheet by DeeplinkService.deeplinkFlow.collectAsState(initial = null)
 
   val listState = rememberLazyGridState()
-  val cardSheetState = rememberModalBottomSheetState()
-  val cardShareSheetState = rememberModalBottomSheetState()
-  val cardImportSheetState = rememberModalBottomSheetState()
-  val cardOptionSheetState = rememberModalBottomSheetState()
-  val cardCreateSheetState = rememberModalBottomSheetState()
+  val cardSheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
+  val cardShareSheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
+  val cardImportSheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
+  val cardOptionSheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
+  val cardCreateSheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
 
   var selectedLabel by remember { mutableStateOf<String?>(null) }
 

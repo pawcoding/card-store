@@ -43,7 +43,6 @@ import com.github.skydoves.colorpicker.compose.HsvColorPicker
 import com.github.skydoves.colorpicker.compose.rememberColorPickerController
 import de.pawcode.cardstore.R
 
-@OptIn(ExperimentalStdlibApi::class)
 @Composable
 fun ColorPickerDialog(color: Color, onDismiss: (Color?) -> Unit) {
   val controller = rememberColorPickerController()

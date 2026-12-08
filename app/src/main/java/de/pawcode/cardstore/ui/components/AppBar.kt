@@ -1,7 +1,6 @@
 package de.pawcode.cardstore.ui.components
 
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -14,7 +13,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import de.pawcode.cardstore.R
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppBar(
   title: String,
