@@ -7,6 +7,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.simonsickle.compose.barcodes.BarcodeType
+import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 /** Entity representing a card. */
@@ -53,9 +54,10 @@ val EXAMPLE_CARD: CardEntity =
     useCount = 0,
   )
 
+@OptIn(ExperimentalUuidApi::class)
 fun emptyCard(): CardEntity {
   return CardEntity(
-    cardId = Uuid.random().toString(),
+    cardId = Uuid.generateV7().toString(),
     storeName = "",
     cardNumber = "",
     barcodeFormat = BarcodeType.QR_CODE,

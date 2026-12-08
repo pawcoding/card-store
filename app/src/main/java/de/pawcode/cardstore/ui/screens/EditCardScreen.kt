@@ -44,8 +44,10 @@ import de.pawcode.cardstore.ui.viewmodels.CardViewModel
 import de.pawcode.cardstore.utils.classifyLabelsForUpdate
 import de.pawcode.cardstore.utils.hasCardChanged
 import de.pawcode.cardstore.utils.isCardValid
+import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
+@OptIn(ExperimentalUuidApi::class)
 @Composable
 fun EditCardScreen(
   navigator: Navigator,
@@ -65,7 +67,7 @@ fun EditCardScreen(
       CardWithLabels(
         card =
           CardEntity(
-            cardId = Uuid.random().toString(),
+            cardId = Uuid.generateV7().toString(),
             storeName = storeName ?: "",
             cardNumber = cardNumber ?: "",
             barcodeFormat = barcodeType ?: BarcodeType.QR_CODE,
