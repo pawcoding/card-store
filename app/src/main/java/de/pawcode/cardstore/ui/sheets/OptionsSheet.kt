@@ -52,14 +52,15 @@ fun OptionSheet(vararg options: Option, content: @Composable (() -> Unit)? = nul
       HorizontalDivider()
     }
 
-    options.forEach { option ->
+    options.forEachIndexed { index, option ->
       ListItem(
         leadingContent = { Icon(painterResource(option.icon), contentDescription = null) },
-        headlineContent = { Text(option.label) },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         modifier =
           Modifier.clip(MaterialTheme.shapes.medium).clickable(onClick = { option.onClick() }),
-      )
+      ) {
+        Text(option.label)
+      }
     }
   }
 }
