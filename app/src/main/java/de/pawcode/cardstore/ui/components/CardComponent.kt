@@ -57,7 +57,7 @@ fun CardComponent(card: CardEntity, onClick: () -> Unit, onLongPress: () -> Unit
         ),
     elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
     colors = CardDefaults.cardColors(containerColor = color),
-    shape = RoundedCornerShape(24.dp),
+    shape = MaterialTheme.shapes.large,
   ) {
     Column(
       verticalArrangement = Arrangement.SpaceBetween,
@@ -119,7 +119,7 @@ fun CardComponent(card: CardEntity, onClick: () -> Unit, onLongPress: () -> Unit
             Icon(
               painterResource(
                 if (card.barcodeFormat == BarcodeType.QR_CODE) R.drawable.qr_code_solid
-                else R.drawable.barcode_solid
+                else R.drawable.barcode_solid,
               ),
               contentDescription = null,
               tint = textColor,

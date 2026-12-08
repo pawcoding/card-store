@@ -31,5 +31,5 @@ val EXAMPLE_LABEL_LIST: List<LabelEntity> =
 
 @OptIn(ExperimentalUuidApi::class)
 fun emptyLabel(): LabelEntity {
-  return LabelEntity(labelId = Uuid.random().toString(), name = "")
+  return LabelEntity(labelId = Uuid.generateV7().toString(), name = "")
 }

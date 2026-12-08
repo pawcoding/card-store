@@ -43,7 +43,6 @@ import com.github.skydoves.colorpicker.compose.HsvColorPicker
 import com.github.skydoves.colorpicker.compose.rememberColorPickerController
 import de.pawcode.cardstore.R
 
-@OptIn(ExperimentalStdlibApi::class)
 @Composable
 fun ColorPickerDialog(color: Color, onDismiss: (Color?) -> Unit) {
   val controller = rememberColorPickerController()
@@ -92,7 +91,7 @@ fun ColorPickerDialog(color: Color, onDismiss: (Color?) -> Unit) {
               Modifier.height(IntrinsicSize.Min)
                 .size(56.dp)
                 .clip(MaterialTheme.shapes.small)
-                .background(controller.selectedColor.value)
+                .background(controller.selectedColor.value),
           ) {}
 
           OutlinedTextField(

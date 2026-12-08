@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -37,8 +38,11 @@ fun SettingsItem(
     modifier =
       Modifier.clip(MaterialTheme.shapes.extraSmall)
         .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier),
-    tonalElevation = 2.dp,
-    headlineContent = { Text(text = title) },
+    colors =
+      ListItemDefaults.colors(
+        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+      ),
+    verticalAlignment = Alignment.CenterVertically,
     supportingContent = { subtitle?.let { Text(text = it) } },
     trailingContent = trailingContent,
     leadingContent = {
@@ -58,7 +62,9 @@ fun SettingsItem(
         )
       }
     },
-  )
+  ) {
+    Text(text = title)
+  }
 }
 
 @Preview(showBackground = true)
