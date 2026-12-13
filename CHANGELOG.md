@@ -1,3 +1,27 @@
+## [1.8.0](https://github.com/pawcoding/[secure]/compare/v1.7.0...v1.8.0) (2026-12-13)
+
+### 🚀 Features
+
+* update to expressive theme ([f1860f5](https://github.com/pawcoding/[secure]/commit/f1860f5fe0c121a7361dc34c196e4219e8ab171e))
+
+### 🛠️ Code Refactoring
+
+* **ids:** use UUIDv7 for all new cards and labels ([bb6d302](https://github.com/pawcoding/[secure]/commit/bb6d30212f167419109ea9b4d0e10deffcac2c3b))
+* migrate deprecated APIs ([98f3605](https://github.com/pawcoding/[secure]/commit/98f3605bb09098e93c2e388b1a1f7f7efbef448f))
+* migrate deprecated APIs and remove experimental opt in ([1335f7a](https://github.com/pawcoding/[secure]/commit/1335f7af47cf44ce61865b38d904fa9e1f7d88e9))
+
+### 🏗 Dependency updates
+
+* **deps:** update all non-major dependencies ([aa41685](https://github.com/pawcoding/[secure]/commit/aa41685bed782a5af48a88ea068be1ef7dbd8dbe))
+* **deps:** update all non-major dependencies ([a29e6d8](https://github.com/pawcoding/[secure]/commit/a29e6d88f4f2cad3a9c7a01951959c5fb0a7c039))
+* **deps:** update cycjimmy/semantic-release-action action to v8 ([24685b0](https://github.com/pawcoding/[secure]/commit/24685b00164a2a8e21a004b605f54a1ed5ae79b5))
+* **deps:** update dependency semantic-release to v26 ([#126](https://github.com/pawcoding/[secure]/issues/126)) ([46cbde9](https://github.com/pawcoding/[secure]/commit/46cbde9c314e3e98bec798cd6e9eeb9bce8ec1a2))
+
+### 🔧 Continuous Integration
+
+* **release:** hide build commits in changelog ([530afc5](https://github.com/pawcoding/[secure]/commit/530afc57745b562d32e4daf04030cf8cf1a9c5ff))
+* **renovate:** update schedule ([ece2aa0](https://github.com/pawcoding/[secure]/commit/ece2aa04beeef71a2d680eebdbbfefb68ee51d45))
+
 ## [1.7.0](https://github.com/pawcoding/[secure]/compare/v1.6.0...v1.7.0) (2026-09-22)
 
 ### 🚀 Features
