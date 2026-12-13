@@ -5,13 +5,13 @@ plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
   alias(libs.plugins.jetbrains.kotlin.serialization)
-  id("com.google.devtools.ksp") version "2.3.12"
-  id("com.ncorti.ktfmt.gradle") version "0.27.0"
+  id("com.google.devtools.ksp") version "2.3.14"
+  id("com.ncorti.ktfmt.gradle") version "0.28.0"
 }
 
 android {
   namespace = "de.pawcode.cardstore"
-  compileSdk = 37
+  compileSdk { version = release(37) { minorApiLevel = 2 } }
 
   defaultConfig {
     applicationId = "de.pawcode.cardstore"

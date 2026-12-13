@@ -1,11 +1,11 @@
 package de.pawcode.cardstore.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -56,7 +56,6 @@ import de.pawcode.cardstore.utils.isLightColor
 import de.pawcode.cardstore.utils.mapBarcodeFormat
 import de.pawcode.cardstore.utils.parseDeeplink
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun EditCardForm(
   modifier: Modifier = Modifier,
@@ -260,6 +259,7 @@ fun EditCardForm(
           val chipSelected =
             label.labelId == card.labels.find { it.labelId == label.labelId }?.labelId
           FilterChip(
+            modifier = Modifier.padding(bottom = 4.dp),
             selected = chipSelected,
             onClick = {
               onCardUpdate(
@@ -269,22 +269,24 @@ fun EditCardForm(
                       card.labels.filter { it.labelId != label.labelId }
                     } else {
                       card.labels + label
-                    }
-                )
+                    },
+                ),
               )
             },
             label = {
               Text(
-                modifier = Modifier.padding(vertical = 8.dp),
+                modifier = Modifier.padding(vertical = 10.dp),
                 text = label.name,
                 style = MaterialTheme.typography.bodyLarge,
               )
             },
             leadingIcon = {
-              Icon(
-                painterResource(if (chipSelected) R.drawable.check_solid else R.drawable.add_solid),
-                contentDescription = null,
-              )
+              AnimatedVisibility(visible = chipSelected) {
+                Icon(
+                  painterResource(R.drawable.check_solid),
+                  contentDescription = null,
+                )
+              }
             },
           )
         }
@@ -323,8 +325,8 @@ fun EditCardForm(
                   cardNumber = deeplink["cardNumber"] ?: "",
                   barcodeFormat = mapBarcodeFormat(deeplink["barcodeFormat"] ?: "QR_CODE"),
                   color = deeplink["color"]?.toIntOrNull() ?: Color.White.toArgb(),
-                )
-            )
+                ),
+            ),
           )
         } else {
           onCardUpdate(
@@ -333,8 +335,8 @@ fun EditCardForm(
                 card.card.copy(
                   cardNumber = barcode.rawValue ?: barcode.displayValue ?: "",
                   barcodeFormat = mapBarcodeFormat(barcode.format),
-                )
-            )
+                ),
+            ),
           )
         }
         showBarcodeScanner = false

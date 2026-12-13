@@ -67,7 +67,7 @@ fun ViewCardSheet(card: CardEntity) {
             .aspectRatio(aspectRatio)
             .clip(MaterialTheme.shapes.medium)
             .background(Color.White)
-            .padding(8.dp)
+            .padding(8.dp),
       ) {
         Barcode(
           modifier = Modifier.fillMaxWidth(),
@@ -102,6 +102,6 @@ fun PreviewViewCardSheetBarcode() {
 @Composable
 fun PreviewViewCardSheetBarcode2() {
   ViewCardSheet(
-    EXAMPLE_CARD.copy(cardNumber = "123456789012", barcodeFormat = BarcodeType.CODE_128)
+    EXAMPLE_CARD.copy(cardNumber = "123456789012", barcodeFormat = BarcodeType.CODE_128),
   )
 }

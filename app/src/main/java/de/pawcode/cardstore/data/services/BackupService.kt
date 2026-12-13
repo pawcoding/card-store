@@ -95,7 +95,7 @@ object BackupService {
   }
 
   fun toEntities(
-    data: BackupData
+    data: BackupData,
   ): Triple<List<CardEntity>, List<LabelEntity>, List<CardLabelCrossRef>> {
     val labelEntities = data.labels.map { LabelEntity(labelId = it.id, name = it.name) }
     val cardEntities =

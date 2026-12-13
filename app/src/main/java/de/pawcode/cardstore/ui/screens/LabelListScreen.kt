@@ -21,8 +21,9 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -94,7 +95,7 @@ fun LabelListScreenComponent(
   val haptics = LocalHapticFeedback.current
 
   var showLabelOptionSheet by remember { mutableStateOf<LabelEntity?>(null) }
-  val cardOptionSheetState = rememberModalBottomSheetState()
+  val cardOptionSheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
 
   var openDeleteDialog by remember { mutableStateOf<LabelEntity?>(null) }
 
@@ -128,7 +129,7 @@ fun LabelListScreenComponent(
       } else {
         Column(
           modifier =
-            Modifier.widthIn(max = 500.dp).fillMaxWidth().verticalScroll(rememberScrollState())
+            Modifier.widthIn(max = 500.dp).fillMaxWidth().verticalScroll(rememberScrollState()),
         ) {
           labels.forEachIndexed { index, label ->
             RevealSwipe(
@@ -179,8 +180,9 @@ fun LabelListScreenComponent(
             ) {
               ListItem(
                 modifier = Modifier.background(MaterialTheme.colorScheme.background).padding(4.dp),
-                headlineContent = { Text(label.name) },
-              )
+              ) {
+                Text(label.name)
+              }
             }
 
             HorizontalDivider()
@@ -238,15 +240,15 @@ fun LabelListScreenComponent(
   }
 }
 
-@Preview
-@Preview(device = "id:pixel_tablet")
+@Preview(showSystemUi = true)
+@Preview(device = "id:pixel_tablet", showSystemUi = true)
 @Composable
 fun PreviewLabelListScreenComponent() {
   LabelListScreenComponent(labels = EXAMPLE_LABEL_LIST, onBack = {}, onEdit = {}, onDelete = {})
 }
 
-@Preview
-@Preview(device = "id:pixel_tablet")
+@Preview(showSystemUi = true)
+@Preview(device = "id:pixel_tablet", showSystemUi = true)
 @Composable
 fun PreviewLabelListScreenComponentEmpty() {
   LabelListScreenComponent(labels = listOf(), onBack = {}, onEdit = {}, onDelete = {})

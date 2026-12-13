@@ -63,7 +63,7 @@ class NavigationState(
 /** Convert NavigationState into NavEntries. */
 @Composable
 fun NavigationState.toEntries(
-  entryProvider: (NavKey) -> NavEntry<NavKey>
+  entryProvider: (NavKey) -> NavEntry<NavKey>,
 ): SnapshotStateList<NavEntry<NavKey>> {
 
   val decoratedEntries = backStacks.mapValues { (_, stack) ->

@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import de.pawcode.cardstore.R
 import de.pawcode.cardstore.data.database.entities.CardEntity
 import de.pawcode.cardstore.data.database.entities.EXAMPLE_CARD
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 @Composable
@@ -64,7 +63,6 @@ fun CardsListComponent(
   }
 }
 
-@OptIn(ExperimentalUuidApi::class)
 @Preview(showBackground = true)
 @Composable
 fun PreviewCardsListComponent() {

@@ -43,7 +43,6 @@ const config = {
             { type: "test", section: "🧪 Tests" },
             { type: "i18n", section: "🌐 Internationalization" },
             { type: "build", scope: "deps", section: "🏗 Dependency updates" },
-            { type: "build", hidden: true },
             { type: "ci", section: "🔧 Continuous Integration" }
           ]
         }

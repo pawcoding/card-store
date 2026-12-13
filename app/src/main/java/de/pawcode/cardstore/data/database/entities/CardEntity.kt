@@ -57,7 +57,7 @@ val EXAMPLE_CARD: CardEntity =
 @OptIn(ExperimentalUuidApi::class)
 fun emptyCard(): CardEntity {
   return CardEntity(
-    cardId = Uuid.random().toString(),
+    cardId = Uuid.generateV7().toString(),
     storeName = "",
     cardNumber = "",
     barcodeFormat = BarcodeType.QR_CODE,
