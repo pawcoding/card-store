@@ -34,6 +34,7 @@ import de.pawcode.cardstore.data.services.BiometricAuthService
 import de.pawcode.cardstore.ui.components.BiometricPlaceholder
 import de.pawcode.cardstore.ui.sheets.ViewCardSheet
 import de.pawcode.cardstore.ui.theme.CardStoreTheme
+import de.pawcode.cardstore.utils.applyEdgeToEdge
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -48,6 +49,8 @@ class CardOverlayActivity : FragmentActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+
+    applyEdgeToEdge()
 
     val cardId = intent.getStringExtra(EXTRA_CARD_ID)
     if (cardId == null) {

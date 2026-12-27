@@ -3,7 +3,6 @@ package de.pawcode.cardstore
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -24,6 +23,7 @@ import de.pawcode.cardstore.data.utils.updateShortcuts
 import de.pawcode.cardstore.ui.CardStore
 import de.pawcode.cardstore.ui.components.BiometricPlaceholder
 import de.pawcode.cardstore.ui.theme.CardStoreTheme
+import de.pawcode.cardstore.utils.applyEdgeToEdge
 import de.pawcode.cardstore.utils.parseDeeplink
 import de.pawcode.cardstore.utils.parsePkpass
 import de.pawcode.cardstore.utils.readPkpassContentFromUri
@@ -48,7 +48,7 @@ class MainActivity : FragmentActivity() {
 
     super.onCreate(savedInstanceState)
 
-    enableEdgeToEdge()
+    applyEdgeToEdge()
 
     // Check if barcode scanner is installed
     val moduleInstallClient = ModuleInstall.getClient(this)
