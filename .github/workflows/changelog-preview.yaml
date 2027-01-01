@@ -67,7 +67,7 @@ jobs:
 
       # Create or update PR comment with changelog
       - name: 💬 Post changelog preview
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         if: steps.changelog.outputs.new_release_version != ''
         with:
           header: changelog-preview
@@ -78,7 +78,7 @@ jobs:
 
       # Post comment if no release will be triggered
       - name: 💬 Post no release message
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         if: steps.changelog.outputs.new_release_version == ''
         with:
           header: changelog-preview
@@ -91,7 +91,7 @@ jobs:
 
       # Post comment if semantic-release fails
       - name: 💬 Post error message
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         if: failure() && steps.changelog.conclusion == 'failure'
         with:
           header: changelog-preview
